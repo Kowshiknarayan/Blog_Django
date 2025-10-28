@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Blog</h1>
+    {% if request.user.is_authenticated %}
+    <h2>Welcome, {{request.user}}</h2>
+    <a href="{% url 'logout' %}">Logout</a>
+    <a href="{% url 'addmovie' %}">Add Movie</a>
+    {% for movie in data %}
+    <h1>Title: {{ movie.title }}</h1>
+    <img src=" {{ movie.poster.url }}">
+    <p>{{ movie.story|truncatewords:50 }}</p>
+    <a href="{% url 'movie' id=movie.id %}">Read More</a>
+    {% endfor %}
+    {% else %}
+    <a href="{% url 'register' %}">Register</a>
+    <a href="{% url 'login' %}">Login</a>
+    {% endif %}
+    <hr>
+</body>
+</html>

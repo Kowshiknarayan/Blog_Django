@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <a href="{% url 'index' %}">Home</a>
+    <h1>Title : {{data.title}}</h1>
+    <h3>Released on: {{data.released_on}}</h3>
+    <h3>Reviewed on: {{data.reviewed_on}}</h3>
+    <img src="{{data.poster.url}}">
+    <h1>Story: <br></h1>
+    <p>{{data.story}}</p>
+    <h1>Review: </h1>
+    <p>{{data.review}}</p>
+    <h3>{{data.rating}} out of 5</h3>
+    <hr>
+    <h2>Comment Form</h2>
+    <form action="" method="post">
+        {% csrf_token %}
+        {{form.as_p}}
+        <input type="submit" value="comment">
+    </form>
+    <hr>
+    <h2>{{comments|length}} comments</h2>
+    {% for c in comments %}
+    <h3>User: {{ c.user }}</h3>
+    <h3>Commented on: {{ c.comment_date }}</h3>
+    <h3>Comment: {{ c.comment }}</h3>
+    <hr>
+    {% endfor %}
+</body>
+</html>
